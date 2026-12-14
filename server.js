@@ -24,9 +24,15 @@ app.get("/", (req, res) => {
     res.send("Welcome to Ncircle Dummy Project!");
 });
 
-// Get employees API
-app.get("/employees", (req, res) => {
-    res.json(employees);
+// Search employee by name
+app.get("/employees/search", (req, res) => {
+    const name = req.query.name;
+
+    const result = employees.filter((employee) =>
+        employee.name.toLowerCase().includes(name.toLowerCase())
+    );
+
+    res.json(result);
 });
 
 // Add new employee API
