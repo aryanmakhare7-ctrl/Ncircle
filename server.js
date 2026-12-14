@@ -1,0 +1,49 @@
+
+const express = require("express");
+
+const app = express();
+
+app.use(express.json());
+
+// Employee data
+let employees = [
+    {
+        id: 1,
+        name: "Aryan",
+        role: "MERN Stack Developer"
+    },
+    {
+        id: 2,
+        name: "Rahul",
+        role: "Backend Developer"
+    }
+];
+
+// Home API
+app.get("/", (req, res) => {
+    res.send("Welcome to Ncircle Dummy Project!");
+});
+
+// Get employees API
+app.get("/employees", (req, res) => {
+    res.json(employees);
+});
+
+// Add new employee API
+app.post("/employees", (req, res) => {
+    const newEmployee = req.body;
+
+    employees.push(newEmployee);
+
+    res.status(201).json({
+        message: "Employee added successfully",
+        employee: newEmployee
+    });
+});
+
+// Server configuration
+const PORT = 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});
