@@ -13,13 +13,13 @@ function App() {
   const [editingUserId , setEditingUserId] = useState(null);
    
     useEffect(() => {
-          fetch("http://localhost:5000/Users")
+          fetch("http://localhost:5000/users")
           .then((response) => response.json())
           .then((data) =>  setUsers(data))
     }, []);
 
     const createUser = () => {
-          fetch("http://localhost:5000/Users" , {method: "POST" , headers:{"Content-Type" : "application/json",}, 
+          fetch("http://localhost:5000/users" , {method: "POST" , headers:{"Content-Type" : "application/json",}, 
            
             body: JSON.stringify({
               name: name, email : email , password: password,
@@ -31,14 +31,14 @@ function App() {
           setEmail("");
           setPassword("");
 
-          fetch("http://localhost:5000/Users")
+          fetch("http://localhost:5000/users")
           .then((response) => response.json())
           .then((data) => setUsers(data));
           });
     } ;
      
     const updateUser = (id) => {
-       fetch(`http://localhost:5000/Users/${id}` , {method: "PUT" , headers: {"Content-Type" :"application/json" ,},
+       fetch(`http://localhost:5000/users/${id}` , {method: "PUT" , headers: {"Content-Type" :"application/json" ,},
         body: JSON.stringify({
              name: updateName,
         }),  
@@ -47,7 +47,7 @@ function App() {
          .then((data) => { console.log(data);
           
           setEditingUserId(null);
-         fetch("http://localhost:5000/Users")
+         fetch("http://localhost:5000/users")
          .then((response) => response.json())
          .then((data) => setUsers(data)) ;
          });
@@ -60,12 +60,12 @@ function App() {
          if(!confirmDelete){
           return;
          }
-       fetch(`http://localhost:5000/Users/${id}` , {method: "DELETE" , })
+       fetch(`http://localhost:5000/users/${id}` , {method: "DELETE" , })
   
          .then((response)  => response.json())
          .then((data) => { console.log(data);
           
-         fetch("http://localhost:5000/Users")
+         fetch("http://localhost:5000/users")
          .then((response) => response.json())
          .then((data) => setUsers(data)) ;
          });
